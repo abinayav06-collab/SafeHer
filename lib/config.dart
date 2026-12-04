@@ -1,8 +1,8 @@
 /// Supabase project settings. The anon key is a public key (safe to ship in the app);
 /// access is controlled by the Row Level Security policies in supabase/schema.sql.
-const String kSupabaseUrl = 'https://tnnviuejaxyyaitbvujo.supabase.co';
+const String kSupabaseUrl = 'https://ldzodrfdnuonxsryxogn.supabase.co';
 const String kSupabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRubnZpdWVqYXh5eWFpdGJ2dWpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyNDc0NzgsImV4cCI6MjEwODgyMzQ3OH0.USMu3rdRLttasEVrWSFq5Es9xmMgKti77AFEJu_g2Rk';
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxkem9kcmZkbnVvbnhzcnl4b2duIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyOTg0OTQsImV4cCI6MjEwOTg3NDQ5NH0.5ZacHOP_8ffEvWUJJBAhqldDY0-m6jq3dbNb5Kajfe4';
 
 /// Table and column names (must match supabase/schema.sql).
 const String kReportTable = 'Report';

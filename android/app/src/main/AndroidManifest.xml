@@ -4,6 +4,8 @@
     <!-- Current location, nearby help and the SOS message -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- SOS sends the emergency text message directly to your emergency contact -->
+    <uses-permission android:name="android.permission.SEND_SMS"/>
     <application
         android:label="SafeHer"
         android:name="${applicationName}"

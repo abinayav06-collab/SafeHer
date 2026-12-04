@@ -17,6 +17,23 @@ Future<Position> getCurrentPosition({LocationAccuracy accuracy = LocationAccurac
   );
 }
 
+/// Best-effort position for SOS: a fresh balanced fix (uses network/Wi-Fi, so it works
+/// indoors), falling back to the last known fix. Returns null only if neither exists.
+Future<Position?> getBestEffortPosition() async {
+  try {
+    return await Geolocator.getCurrentPosition(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.medium,
+        timeLimit: Duration(seconds: 10),
+      ),
+    );
+  } catch (_) {}
+  try {
+    return await Geolocator.getLastKnownPosition();
+  } catch (_) {}
+  return null;
+}
+
 /// Quick position: last known fix if there is one, otherwise a fast low-accuracy fix.
 Future<LatLng> getQuickPosition() async {
   Position? position;

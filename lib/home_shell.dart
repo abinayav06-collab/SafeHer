@@ -78,7 +78,7 @@ class _NavBar extends StatelessWidget {
     }
 
     return Container(
-      height: 80 + bottomInset,
+      height: 84 + bottomInset,
       padding: EdgeInsets.only(bottom: bottomInset),
       decoration: BoxDecoration(
         color: p.navBar,

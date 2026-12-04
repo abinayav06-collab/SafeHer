@@ -28,18 +28,18 @@ extension MapStyleInfo on MapStyle {
         MapStyle.satellite =>
           'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         MapStyle.terrain => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-        MapStyle.dark => 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+        // CARTO's dark tiles now require an API key, so dark mode uses the standard
+        // OpenStreetMap tiles with a dark colour filter instead (see TileLayer.tileBuilder).
+        MapStyle.dark => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       };
 
   List<String> get subdomains => switch (this) {
         MapStyle.terrain => const ['a', 'b', 'c'],
-        MapStyle.dark => const ['a', 'b', 'c', 'd'],
         _ => const [],
       };
 
   double get maxZoom => switch (this) {
         MapStyle.terrain => 17,
-        MapStyle.dark => 20,
         _ => 19,
       };
 }
@@ -183,6 +183,7 @@ class _SafeMapState extends State<SafeMap> {
               subdomains: type.subdomains,
               maxZoom: type.maxZoom,
               userAgentPackageName: 'com.safeher.safeher',
+              tileBuilder: type == MapStyle.dark ? darkModeTileBuilder : null,
             ),
             PolylineLayer(polylines: _polylines()),
             MarkerLayer(markers: [

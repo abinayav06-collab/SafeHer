@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 /// Used to show dialogs from places that have no BuildContext (e.g. the shake listener).
@@ -46,4 +48,88 @@ Future<void> showAlert(String title, String message, {BuildContext? context}) {
       actions: [TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('OK'))],
     ),
   );
+}
+
+/// SOS countdown: gives the user [seconds] to cancel a false alarm before the message is sent.
+/// Returns true to send (countdown finished or "Send now"), false if the user cancelled.
+Future<bool> showSosCountdown({int seconds = 3}) async {
+  final ctx = navigatorKey.currentContext;
+  if (ctx == null) return true; // can't ask, so err on the side of sending
+  final result = await showDialog<bool>(
+    context: ctx,
+    barrierDismissible: false,
+    builder: (_) => _SosCountdownDialog(seconds: seconds),
+  );
+  return result ?? false;
+}
+
+class _SosCountdownDialog extends StatefulWidget {
+  final int seconds;
+  const _SosCountdownDialog({required this.seconds});
+
+  @override
+  State<_SosCountdownDialog> createState() => _SosCountdownDialogState();
+}
+
+class _SosCountdownDialogState extends State<_SosCountdownDialog> {
+  late int _remaining = widget.seconds;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return;
+      if (_remaining <= 1) {
+        t.cancel();
+        Navigator.of(context).pop(true);
+      } else {
+        setState(() => _remaining--);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: AlertDialog(
+        title: const Row(children: [
+          Icon(Icons.warning, color: kRed),
+          SizedBox(width: 8),
+          Text('SOS triggered', style: TextStyle(color: kRed, fontWeight: FontWeight.w700)),
+        ]),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('$_remaining',
+                style: const TextStyle(fontSize: 64, fontWeight: FontWeight.bold, color: kRed)),
+            const SizedBox(height: 8),
+            const Text(
+              'Your emergency message will be sent automatically.\nPress Cancel if this is a false alarm.',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+        actionsAlignment: MainAxisAlignment.spaceBetween,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: kRed),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Send now'),
+          ),
+        ],
+      ),
+    );
+  }
 }
